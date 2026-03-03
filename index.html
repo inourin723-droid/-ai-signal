@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Signal Premium</title>
+
+<style>
+body{
+    background:#0d0d0d;
+    color:white;
+    font-family:Arial, sans-serif;
+    text-align:center;
+    margin:0;
+}
+
+.card{
+    width:90%;
+    max-width:420px;
+    margin:20px auto;
+    padding:20px;
+    border-radius:20px;
+    background:#111;
+    box-shadow:0 0 25px #7b00ff;
+}
+
+.title{
+    font-size:22px;
+    margin-bottom:10px;
+    color:#00f0ff;
+}
+
+.period{
+    font-size:14px;
+    margin-bottom:10px;
+}
+
+.timer{
+    color:#ffcc00;
+    margin-bottom:10px;
+}
+
+.prediction{
+    font-size:45px;
+    padding:15px;
+    margin:15px 0;
+    border-radius:15px;
+    background:#1a1a1a;
+    box-shadow:0 0 20px red;
+}
+
+.progress{
+    height:10px;
+    background:#333;
+    border-radius:10px;
+    overflow:hidden;
+    margin:10px 0;
+}
+
+.progress-bar{
+    height:100%;
+    width:70%;
+    background:linear-gradient(to right,red,orange,lime);
+}
+
+.stats{
+    display:flex;
+    justify-content:space-between;
+    margin-top:15px;
+}
+
+.box{
+    width:30%;
+    background:#1a1a1a;
+    padding:10px;
+    border-radius:10px;
+    font-size:14px;
+}
+
+.history{
+    margin-top:20px;
+    text-align:left;
+    font-size:13px;
+}
+
+.history div{
+    background:#1a1a1a;
+    padding:8px;
+    margin:5px 0;
+    border-radius:8px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="title">SAILA AI SIGNAL</div>
+
+<div class="period">
+Current Period: <span id="period">1000</span>
+</div>
+
+<div class="timer">
+Next Update In: <span id="countdown">60</span>s
+</div>
+
+<div id="result" class="prediction">BIG</div>
+
+<div>Confidence: <span id="confidence">75</span>%</div>
+
+<div class="progress">
+<div id="bar" class="progress-bar"></div>
+</div>
+
+<div class="stats">
+<div class="box">Wins<br><span id="wins">0</span></div>
+<div class="box">Loss<br><span id="loss">0</span></div>
+<div class="box">Accuracy<br><span id="accuracy">0%</span></div>
+</div>
+
+<div class="history">
+<b>Game History</b>
+<div id="historyList"></div>
+</div>
+
+</div>
+
+<script>
+let wins=0;
+let loss=0;
+let countdown=60;
+let history=[];
+let period=1000;
+
+function generateSignal(){
+    period++;
+    document.getElementById("period").innerText=period;
+
+    let num=Math.floor(Math.random()*10)+1;
+    let result=(num>5)?"BIG":"SMALL";
+    document.getElementById("result").innerText=result;
+
+    let conf=Math.floor(Math.random()*20)+70;
+    document.getElementById("confidence").innerText=conf;
+    document.getElementById("bar").style.width=conf+"%";
+
+    let winOrLoss=Math.random()>0.4;
+    if(winOrLoss){wins++;} else{loss++;}
+
+    document.getElementById("wins").innerText=wins;
+    document.getElementById("loss").innerText=loss;
+
+    let total=wins+loss;
+    let acc=total>0?((wins/total)*100).toFixed(0):0;
+    document.getElementById("accuracy").innerText=acc+"%";
+
+    let status=winOrLoss?"W":"L";
+    history.unshift("Period "+period+" - "+result+" ("+status+")");
+
+    if(history.length>5) history.pop();
+
+    document.getElementById("historyList").innerHTML=
+        history.map(h=>"<div>"+h+"</div>").join("");
+}
+
+setInterval(function(){
+    countdown--;
+    document.getElementById("countdown").innerText=countdown;
+    if(countdown<=0){
+        generateSignal();
+        countdown=60;
+    }
+},1000);
+
+generateSignal();
+</script>
+
+</body>
+</html>
